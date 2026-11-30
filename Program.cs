@@ -4,7 +4,7 @@ class Program
 {
     static void Main()
     {
-        string rootFolder = @"D:\Repositories\GitHub\EducationNotCopy\JavaScript";
+        string rootFolder = @"D:\Repositories\GitHub\EducationNotCopy\Bootstrap";
 
         if (string.IsNullOrWhiteSpace(rootFolder) || !Directory.Exists(rootFolder))
         {

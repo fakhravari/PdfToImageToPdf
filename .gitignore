@@ -1,0 +1,22 @@
+## Ignore Visual Studio / .NET Core temporary files
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+appsettings.Development.json
+__pycache__/
+*.pyc
+.artifacts/
+.tmp-build/
+node_modules/
+playwright-report/
+test-results/
+/Admin/keys/
+/Shop/keys/
+
+# Temporary exports and generated visual review files
+/.tmp-magazine-export/
+/tmp/
