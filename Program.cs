@@ -1,21 +1,11 @@
-﻿using PdfToImageToPdf;
+namespace PdfToImageToPdf;
 
-class Program
+internal static class Program
 {
-    static void Main()
+    [STAThread]
+    private static void Main()
     {
-        string rootFolder = @"D:\Repositories\GitHub\EducationNotCopy\Bootstrap";
-
-        if (string.IsNullOrWhiteSpace(rootFolder) || !Directory.Exists(rootFolder))
-        {
-            Console.WriteLine("Usage: PdfToImageToPdf <folder-containing-pdfs>");
-            Console.WriteLine("Or set the PDF_ROOT environment variable.");
-            return;
-        }
-
-        new Aspose.Pdf.License().SetLicense(Path.Combine(AppContext.BaseDirectory, "Aspose.Total.NET.lic"));
-
-        var converter = new PdfBatchConverter();
-        converter.ConvertFolder(rootFolder);
+        ApplicationConfiguration.Initialize();
+        Application.Run(new MainForm());
     }
 }

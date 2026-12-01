@@ -85,7 +85,7 @@ namespace PdfToImageToPdf
             }
         }
 
-        private void ProcessAndReplacePdf(string inputPdfPath)
+        public void ProcessAndReplacePdf(string inputPdfPath)
         {
             string tempImageFolder = Path.Combine(Path.GetTempPath(), "PdfImages_" + Guid.NewGuid().ToString("N"));
             string tempPdfPath = Path.Combine(Path.GetTempPath(), "TempPdf_" + Guid.NewGuid().ToString("N") + ".pdf");
@@ -117,7 +117,7 @@ namespace PdfToImageToPdf
                     {
                         Page page = newPdf.Pages.Add();
                         using var fs = new FileStream(imageFile, FileMode.Open, FileAccess.Read);
-                        page.AddImage(fs, new Rectangle(0, 0, page.PageInfo.Width, page.PageInfo.Height));
+                        page.AddImage(fs, new Aspose.Pdf.Rectangle(0, 0, page.PageInfo.Width, page.PageInfo.Height));
                     }
 
                     newPdf.Save(tempPdfPath);
